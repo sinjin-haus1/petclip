@@ -1,0 +1,14 @@
+import { Module } from '@nestjs/common';
+import { PetsService } from './pets.service';
+import { PetsResolver } from './pets.resolver';
+import { Pet, PetSchema } from './pet.schema';
+import { MongooseModule } from '@nestjs/mongoose';
+
+@Module({
+  imports: [
+    MongooseModule.forFeature([{ name: Pet.name, schema: PetSchema }]),
+  ],
+  providers: [PetsService, PetsResolver],
+  exports: [PetsService],
+})
+export class PetsModule {}
